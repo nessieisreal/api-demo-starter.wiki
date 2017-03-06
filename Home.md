@@ -1,0 +1,3 @@
+This project is simple banking dashboard showing a user's accounts and transfers.  It also allows users to create new transfers.  This app demonstrates basic usage of APIs in a Python Flask application.  It makes use of the [Nessie API](http://api.reimaginebanking.com) for all data.  
+
+See the links in the sidebar on the right for specific instructions on how to setup, run, and implement this application.
