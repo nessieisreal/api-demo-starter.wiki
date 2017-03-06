@@ -22,4 +22,4 @@ To install this project on your machine, follow the below steps.
 	pip install -r requirements.txt
 	```  
 
-To run the project, see [Running the Project](https://github.com/nessieisreal/api-demo-starter/wiki/Running-the-Project)
+To run the project, see [Running the Project](https://github.com/nessieisreal/api-demo-starter/wiki/Running-the-Project).
