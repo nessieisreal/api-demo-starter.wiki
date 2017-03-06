@@ -1,4 +1,4 @@
-# Step 1 - Setup
+# Step 1 - Project Setup
 
 Follow instructions at the below links to get the skeleton project up and running on your machine.  
 
