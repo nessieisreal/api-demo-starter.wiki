@@ -6,4 +6,4 @@ python run.py
 	
 Navigate to **localhost:5000** to view the dashboard.
 
-![Starter App](/app/img/starter.jpg)  
+![Starter App](app/img/starter.jpg)  
