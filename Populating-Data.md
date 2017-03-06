@@ -6,7 +6,7 @@ These instructions explain how to populate data into the API associated with you
     python data.py
     ```  
 
-This will create 1 customer and 5 accounts for that customer.  
+This script will create some initial data so that you can test the functionality of your application.
 
 If you have previously created data associated with your API key and you would like to clear this data, run the same command with the `--delete` flag.  
 
