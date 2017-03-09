@@ -1,5 +1,3 @@
-# Step 2 - GET Accounts  
-
 This step will include making a GET request to the API to retrieve all of your user's accounts and then displaying them on the screen.  
 
 Open `routes.py` and find the below code.  
