@@ -45,4 +45,35 @@ Check the response to make sure that it was a success (i.e. 200 for a GET reques
         accounts = json.loads(accountsResponse.text)
         return render_template("home.html", accounts=accounts, transfers=[], format_price=format_price)
 ...
+```  
+
+Run the app and view the home page in the browser by navigating to `localhost:5000/index`.  You should now see accounts displaying on the page.  However, we are not yet handling any error returned from the API, so let's handle that scenario.  
+
+```python
+...
+    # if the accounts call responds with success
+    if accountsResponse.status_code == 200:
+        accounts = json.loads(accountsResponse.text)
+        return render_template("home.html", accounts=accounts, transfers=[], format_price=format_price)
+    else:
+        return render_template("notfound.html")
+...
+```  
+
+If there is any other status other than `200` in the response, then we want to display the `notfound.html`.  
+
+In the next step, we are going to allow the user to transfer money between their accounts.  Only savings and checking accounts can transfer money.  Credit card accounts cannot.  So let's filter out credit cards from the response.  
+
+```python
+...
+    accounts = json.loads(accountsResponse.text)
+
+    # filter out any credit card accounts (can't transfer money to/from them)
+    accountsNoCards = []
+    for account in accounts:
+        if account["type"] != "Credit Card":
+            accountsNoCards.append(account);
+
+    return render_template("home.html", accounts=accountsNoCards, transfers=[], format_price=format_price)
+...
 ```
