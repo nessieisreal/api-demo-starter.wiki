@@ -62,7 +62,7 @@ Run the app and view the home page in the browser by navigating to `localhost:50
 
 If there is any other status other than `200` in the response, then we want to display the `notfound.html`.  
 
-In the next step, we are going to allow the user to transfer money between their accounts.  Only savings and checking accounts can transfer money.  Credit card accounts cannot.  So let's filter out credit cards from the response.  
+In the next step, we are going to allow the user to transfer money between their accounts.  Only Savings and Checking accounts can transfer money.  Credit Card accounts cannot.  So let's filter out credit cards from the response.  
 
 ```python
 ...
@@ -76,4 +76,6 @@ In the next step, we are going to allow the user to transfer money between their
 
     return render_template("home.html", accounts=accountsNoCards, transfers=[], format_price=format_price)
 ...
-```
+```  
+
+Run the app and navigate to the home page.  You should now see only Savings and Checking accounts displayed.
