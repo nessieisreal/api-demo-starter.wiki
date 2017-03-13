@@ -5,7 +5,6 @@ http://api.reimaginebanking.com/documentation#!/Transfer/post_accounts_id_transf
 In `routes.py`, below the GET accounts endpoint that we just implemented, find the below code.  
 
 ```python
-# This route should get the fields from the form and create a transfer POST request
 @app.route('/transfer', methods=['POST'])
 def postTransfer():
 	return redirect("/index", code=302)
@@ -16,8 +15,6 @@ This is where the logic for POSTing a transfer to the API will be implemented.  
 ```python
 ...
 def postTransfer():
-    # get values from the request (populated by user into the form on the UI)
-    # (added some error handling here for invalid form input)
     fromAccount = request.form["fromAccount"]
     if fromAccount == "":
         return redirect("/index", code=302)
@@ -33,10 +30,60 @@ This code stores the ID of the account to pay from (grabbed from the HTML form s
 Grab the rest of the values from the form submission.  
 
 ```python
+...
 try:
     amount = float(request.form["amount"]) # need to convert to an int or this fails
 except ValueError:
     amount = ""
 	
 description = request.form["description"]
-```
+...
+```  
+
+Set the other necessary values that are not included in the form.  
+
+```python
+...
+medium = "balance";
+dateObject = datetime.date.today()
+dateString = dateObject.strftime('%Y-%m-%d')
+...
+```  
+
+Now that we have all the data necessary to create the body of the request, set that up.  
+
+```python
+...
+body = {
+    'medium' : medium,
+    'payee_id' : toAccount,
+    'amount' : amount,
+    'transaction_date' : dateString,
+    'description' : description
+}
+...
+```  
+
+Now that we have the body of the request created, we need to make the actual POST request to the API to create this transfer object.  
+
+First create the URL for the request according to the documentation for POST transfers (see link above).  
+
+```python
+...
+url = "http://api.reimaginebanking.com/accounts/{}/transfers?key={}".format(fromAccount, apiKey)
+...
+```  
+
+Make the POST request, and redirect the user back to the home page.  
+
+```python
+...
+response = requests.post(
+    url,
+    data=json.dumps(body),
+    headers={'content-type':'application/json'})
+
+# redirect user to the same page, which should now show there latest transaction in the list
+return redirect("/index", code=302)
+...
+```  
