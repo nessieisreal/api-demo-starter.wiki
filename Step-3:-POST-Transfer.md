@@ -1,4 +1,6 @@
-This step includes creating a transfer and sending it to the API via a POST request.  
+This step includes creating a transfer and sending it to the API via a POST request.  See the documentation for POST Transfers for information on what data is necessary to create a transfer object.  
+
+http://api.reimaginebanking.com/documentation#!/Transfer/post_accounts_id_transfers
 
 In `routes.py`, below the GET accounts endpoint that we just implemented, find the below code.  
 
