@@ -10,7 +10,7 @@ def index():
 	return render_template("home.html", accounts=[], transfers=[], format_price=format_price)
 ```  
 
-When navigating to `localhost:5000/index`, the user will see home.html displayed on the screen.  Because there is an empty array of accounts (`accounts=[]`) being passed to the template, there will be none displayed on the screen.  Let's fix that.  
+When navigating to `localhost:5000/index`, you will see the home.html page displayed on the screen.  Because there is an empty array of accounts (`accounts=[]`) being passed to the template, there will be none displayed on the screen.  Let's fix that.  
 
 First step is to create the URL for the request.  This is the URL we will use to request the accounts.
 ```python
