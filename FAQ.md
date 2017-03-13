@@ -9,4 +9,8 @@ The following command will find all of the python processes running on your mach
 ps -ax | grep python
 ```  
 
-If the result of that command looks similar to this: 
+Look for a process that includes `run.py`.  That is the process to kill.  
+
+```
+kill -9 <pid_for_run.py_process>
+```  
