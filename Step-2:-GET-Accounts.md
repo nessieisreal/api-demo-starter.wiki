@@ -16,7 +16,6 @@ First step is to create the URL for the request.  This is the URL we will use to
 ```python
 ...
 def index():
-    # create the URL for the request
     accountsUrl = 'http://api.reimaginebanking.com/accounts?key={}'.format(apiKey)
 ...
 ```  
@@ -24,9 +23,6 @@ def index():
 Make the request using this URL and store the response.  
 ```python
 ...
-    accountsUrl = 'http://api.reimaginebanking.com/accounts?key={}'.format(apiKey)
-
-    # make call to the API endpoint
     accountsResponse = requests.get(accountsUrl)
 ...
 ```  
@@ -35,9 +31,6 @@ Check the response to make sure that it was a success (i.e. 200 for a GET reques
 
 ```python
 ...
-    # make call to the API endpoint
-    accountsResponse = requests.get(accountsUrl)
-    
     # if the accounts call responds with success
     if accountsResponse.status_code == 200:
         accounts = json.loads(accountsResponse.text)
