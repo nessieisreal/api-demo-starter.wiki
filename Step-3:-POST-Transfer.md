@@ -83,7 +83,13 @@ response = requests.post(
     data=json.dumps(body),
     headers={'content-type':'application/json'})
 
+print response.text
+
 # redirect user to the same page, which should now show there latest transaction in the list
 return redirect("/index", code=302)
 ...
 ```  
+
+The print statement is added so that we can validate that the Transfer is actually created.  We will show the created transfers on the home screen in Step 4.
+
+Fill in the Transfer Money form on the home screen and hit the submit button.  Check the server logs for your local web app.  You should see no crashes and the response text printed out which says "Created transaction and added it to the account."
