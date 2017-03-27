@@ -22,4 +22,16 @@ To install this project on your machine, follow the below steps.
 	pip install -r requirements.txt
 	```  
 
+If you run into errors with this command, try upgrading Pip.  
+
+* Mac  
+    ```
+    pip install -U pip
+    ```  
+* Windows  
+    ```
+    python -m pip install -U pip
+    ```  
+Also, using `sudo` in front of these commands may solve some issues.  
+
 To run the app, see [Running the Application](https://github.com/nessieisreal/api-demo-starter/wiki/Running-the-Application).
